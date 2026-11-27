@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buon Natale, Ely!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 30%, #1c224b 0%, #0e1029 58%, #060612 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      color: #fff;
+      padding: 14px;
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    svg.card-svg {
+      width: 100%;
+      height: auto;
+      max-height: 76dvh;
+      overflow: visible;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.65));
+    }
+
+    /* Pulsazione luminosa del rosone */
+    .rose-glow {
+      animation: rosePulse 3.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes rosePulse {
+      0%   { opacity: 0.78; }
+      100% { opacity: 1; }
+    }
+
+    /* Neve che cade */
+    .snow {
+      opacity: 0;
+      animation: snowFall 6s linear infinite;
+    }
+    .sn1 { animation-duration: 5.5s; animation-delay: 0s; }
+    .sn2 { animation-duration: 7.2s; animation-delay: 1.2s; }
+    .sn3 { animation-duration: 6.4s; animation-delay: 2.5s; }
+    .sn4 { animation-duration: 5.8s; animation-delay: 3.6s; }
+    .sn5 { animation-duration: 6.8s; animation-delay: 0.7s; }
+    .sn6 { animation-duration: 7.5s; animation-delay: 2.0s; }
+    .sn7 { animation-duration: 6.0s; animation-delay: 4.1s; }
+    .sn8 { animation-duration: 6.9s; animation-delay: 1.6s; }
+
+    @keyframes snowFall {
+      0%   { opacity: 0; transform: translateY(-20px) translateX(0px); }
+      15%  { opacity: 0.9; }
+      85%  { opacity: 0.85; }
+      100% { opacity: 0; transform: translateY(390px) translateX(14px); }
+    }
+
+    /* Entrata dei personaggi */
+    .chars-enter {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      opacity: 0;
+      transform: translateY(16px) scale(0.94);
+      animation: charsIn 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s forwards;
+    }
+
+    @keyframes charsIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Braccio di Quasimodo che saluta */
+    .wave-arm {
+      transform-box: fill-box;
+      transform-origin: 100% 100%;
+      animation: waveHand 1s ease-in-out infinite;
+    }
+
+    @keyframes waveHand {
+      0%, 100% { transform: rotate(-10deg); }
+      50%      { transform: rotate(15deg); }
+    }
+
+    /* Campanella che tintinna */
+    .bell-swing {
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+      animation: bellRing 1.4s ease-in-out infinite;
+    }
+
+    @keyframes bellRing {
+      0%, 100% { transform: rotate(-8deg); }
+      50%      { transform: rotate(10deg); }
+    }
+
+    /* Fumetti che spuntano */
+    .bubble-1 {
+      transform-box: fill-box;
+      transform-origin: 65% 100%;
+      opacity: 0;
+      transform: scale(0);
+      animation: popIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards;
+    }
+
+    .bubble-2 {
+      transform-box: fill-box;
+      transform-origin: 35% 100%;
+      opacity: 0;
+      transform: scale(0);
+      animation: popIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s forwards;
+    }
+
+    @keyframes popIn {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Cuoricini fluttuanti */
+    .heart-float {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation: floatUpHeart 3.8s ease-out infinite;
+    }
+
+    .hf1 { animation-delay: 0.8s; }
+    .hf2 { animation-delay: 2.0s; }
+    .hf3 { animation-delay: 3.1s; }
+
+    @keyframes floatUpHeart {
+      0%   { opacity: 0; transform: translateY(15px) scale(0.4) rotate(-8deg); }
+      25%  { opacity: 0.95; transform: translateY(-10px) scale(1.05) rotate(8deg); }
+      100% { opacity: 0; transform: translateY(-95px) scale(0.55) rotate(-10deg); }
+    }
+
+    /* Luci albero di Natale */
+    .tree-light {
+      animation: twinkleLight 1.8s ease-in-out infinite alternate;
+    }
+    .tl2 { animation-delay: 0.6s; }
+    .tl3 { animation-delay: 1.2s; }
+
+    @keyframes twinkleLight {
+      0%   { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    /* Dedica in basso */
+    .message {
+      margin-top: 10px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 1s ease forwards 1.3s;
+    }
+
+    .message h1 {
+      font-size: clamp(1.3rem, 4.6vw, 1.8rem);
+      font-weight: normal;
+      color: #ffe8d6;
+      text-shadow: 0 0 18px rgba(255, 190, 90, 0.65);
+    }
+
+    .message p {
+      margin-top: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: clamp(0.85rem, 3vw, 0.96rem);
+      color: #f4c2d7;
+      letter-spacing: 0.4px;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scene">
+    <svg class="card-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Bagliore dietro Notre-Dame -->
+        <radialGradient id="ndHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffb703" stop-opacity="0.28"/>
+          <stop offset="55%" stop-color="#7209b7" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- Pietra gotica notturna -->
+        <linearGradient id="stoneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#484b7a"/>
+          <stop offset="100%" stop-color="#24274a"/>
+        </linearGradient>
+
+        <linearGradient id="towerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3c3f6b"/>
+          <stop offset="50%" stop-color="#4d5182"/>
+          <stop offset="100%" stop-color="#2b2e54"/>
+        </linearGradient>
+
+        <!-- Luce calda finestre -->
+        <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff3b0"/>
+          <stop offset="55%" stop-color="#ffb703"/>
+          <stop offset="100%" stop-color="#fb8500"/>
+        </radialGradient>
+
+        <!-- Rosone gotico -->
+        <radialGradient id="roseGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff8d6"/>
+          <stop offset="35%" stop-color="#ff9e00"/>
+          <stop offset="70%" stop-color="#ff2e63"/>
+          <stop offset="100%" stop-color="#3a0ca3"/>
+        </radialGradient>
+
+        <!-- Neve a terra -->
+        <linearGradient id="snowGround" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#eef4ff"/>
+          <stop offset="100%" stop-color="#b8c9eb"/>
+        </linearGradient>
+
+        <!-- Cuoricino -->
+        <linearGradient id="heartCol" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff758f"/>
+          <stop offset="100%" stop-color="#d90429"/>
+        </linearGradient>
+
+        <!-- Biglietti d'oro -->
+        <linearGradient id="ticketGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffe680"/>
+          <stop offset="100%" stop-color="#f4a261"/>
+        </linearGradient>
+
+        <path id="miniHeart" d="M 0 5 C -2 1, -11 -2, -11 -9 C -11 -14, -6 -17, -2 -14 C 0 -12, 0 -10, 0 -10 C 0 -10, 0 -12, 2 -14 C 6 -17, 11 -14, 11 -9 C 11 -2, 2 1, 0 5 Z"/>
+      </defs>
+
+      <!-- Bagliore notturno -->
+      <circle cx="210" cy="210" r="180" fill="url(#ndHalo)"/>
+
+      <!-- Stelle fisse nel cielo -->
+      <circle cx="42"  cy="45" r="1.8" fill="#fff8d6" opacity="0.8"/>
+      <circle cx="95"  cy="28" r="1.4" fill="#ffffff" opacity="0.6"/>
+      <circle cx="155" cy="40" r="2.0" fill="#ffd166" opacity="0.85"/>
+      <circle cx="275" cy="34" r="1.6" fill="#ffffff" opacity="0.7"/>
+      <circle cx="378" cy="52" r="2.2" fill="#ffd166" opacity="0.9"/>
+      <circle cx="335" cy="76" r="1.4" fill="#ffffff" opacity="0.6"/>
+
+      <!-- ==================== SFONDO: NOTRE-DAME DE PARIS ==================== -->
+      <g id="notre-dame">
+        <!-- Guglia centrale (la flèche) -->
+        <polygon points="205,135 210,36 215,135" fill="#32355c"/>
+        <line x1="210" y1="24" x2="210" y2="42" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/>
+        <line x1="205" y1="30" x2="215" y2="30" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- Frontone triangolare centrale -->
+        <polygon points="164,175 210,130 256,175" fill="#2c2f54" stroke="#62679e" stroke-width="1"/>
+        <!-- Neve sul tetto triangolare -->
+        <path d="M 164 175 L 210 130 L 256 175" fill="none" stroke="#eef4ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Corpo centrale della cattedrale -->
+        <rect x="164" y="175" width="92" height="180" fill="url(#stoneGrad)" stroke="#5b6094" stroke-width="1"/>
+
+        <!-- Torre Sinistra -->
+        <rect x="116" y="88" width="50" height="267" fill="url(#towerGrad)" stroke="#5b6094" stroke-width="1"/>
+        <!-- Bifore torre sinistra -->
+        <path d="M 126 155 L 126 112 Q 132 102 138 112 L 138 155 Z" fill="#181a36"/>
+        <path d="M 144 155 L 144 112 Q 150 102 156 112 L 156 155 Z" fill="#181a36"/>
+        <!-- Neve in cima torre sinistra -->
+        <path d="M 114 88 Q 141 82 168 88" fill="none" stroke="#eef4ff" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Torre Destra -->
+        <rect x="254" y="88" width="50" height="267" fill="url(#towerGrad)" stroke="#5b6094" stroke-width="1"/>
+        <!-- Bifore torre destra -->
+        <path d="M 264 155 L 264 112 Q 270 102 276 112 L 276 155 Z" fill="#181a36"/>
+        <path d="M 282 155 L 282 112 Q 288 102 294 112 L 294 155 Z" fill="#181a36"/>
+        <!-- Neve in cima torre destra -->
+        <path d="M 252 88 Q 279 82 306 88" fill="none" stroke="#eef4ff" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Galleria dei Re e balaustra orizzontale -->
+        <rect x="114" y="170" width="192" height="12" fill="#32355c" stroke="#62679e" stroke-width="0.8"/>
+        <rect x="114" y="246" width="192" height="9"  fill="#32355c" stroke="#62679e" stroke-width="0.8"/>
+        <path d="M 114 170 L 306 170" stroke="#eef4ff" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+
+        <!-- IL ROSONE LUMINOSO AL CENTRO -->
+        <g class="rose-glow" transform="translate(210, 212)">
+          <circle cx="0" cy="0" r="30" fill="#1a1c3b" stroke="#6d73ad" stroke-width="2"/>
+          <circle cx="0" cy="0" r="25" fill="url(#roseGrad)"/>
+          <!-- Raggi gotici del rosone -->
+          <g stroke="#1f1b42" stroke-width="1.5">
+            <line x1="-25" y1="0"   x2="25" y2="0"/>
+            <line x1="0"   y1="-25" x2="0"  y2="25"/>
+            <line x1="-18" y1="-18" x2="18" y2="18"/>
+            <line x1="-18" y1="18"  x2="18" y2="-18"/>
+          </g>
+          <circle cx="0" cy="0" r="14" fill="none" stroke="#1f1b42" stroke-width="1.5"/>
+          <circle cx="0" cy="0" r="6" fill="#fff3b0"/>
+        </g>
+
+        <!-- Vetrate laterali illuminate -->
+        <path d="M 131 236 L 131 200 Q 141 186 151 200 L 151 236 Z" fill="url(#windowGlow)" opacity="0.88"/>
+        <path d="M 269 236 L 269 200 Q 279 186 289 200 L 289 236 Z" fill="url(#windowGlow)" opacity="0.88"/>
+
+        <!-- Tre portali gotici in basso (caldi e illuminati) -->
+        <path d="M 126 355 L 126 296 Q 141 274 156 296 L 156 355 Z" fill="url(#windowGlow)" opacity="0.65"/>
+        <path d="M 190 355 L 190 286 Q 210 258 230 286 L 230 355 Z" fill="url(#windowGlow)" opacity="0.92"/>
+        <path d="M 264 355 L 264 296 Q 279 274 294 296 L 294 355 Z" fill="url(#windowGlow)" opacity="0.65"/>
+
+        <!-- Ghirlanda di lucine natalizie sulla facciata -->
+        <path d="M 118 258 Q 164 272 210 258 Q 256 272 302 258" fill="none" stroke="#2d6a4f" stroke-width="3.5" stroke-linecap="round"/>
+        <circle class="tree-light"     cx="140" cy="264" r="2.6" fill="#ffd166"/>
+        <circle class="tree-light tl2" cx="170" cy="265" r="2.6" fill="#ff4d6d"/>
+        <circle class="tree-light tl3" cx="210" cy="259" r="2.8" fill="#ffd166"/>
+        <circle class="tree-light tl2" cx="250" cy="265" r="2.6" fill="#ff4d6d"/>
+        <circle class="tree-light"     cx="280" cy="264" r="2.6" fill="#ffd166"/>
+      </g>
+
+      <!-- Piazza innevata in basso -->
+      <path d="M 0 362 Q 110 346 210 356 Q 310 366 420 350 L 420 420 L 0 420 Z" fill="url(#snowGround)"/>
+
+      <!-- ALBERO DI NATALE (lato sinistro) -->
+      <g transform="translate(46, 260)">
+        <rect x="-5" y="75" width="10" height="22" fill="#6c462e"/>
+        <polygon points="0,35 -28,78 28,78" fill="#1b4332"/>
+        <polygon points="0,15 -22,52 22,52" fill="#2d6a4f"/>
+        <polygon points="0,-4 -16,28 16,28" fill="#40916c"/>
+        <!-- Neve sui rami -->
+        <path d="M -14 26 Q 0 30 14 26" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+        <path d="M -20 50 Q 0 55 20 50" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+        <!-- Palline e stella -->
+        <circle class="tree-light"     cx="-8" cy="40" r="3.2" fill="#ff4d6d"/>
+        <circle class="tree-light tl2" cx="9"  cy="62" r="3.2" fill="#ffd166"/>
+        <circle class="tree-light tl3" cx="-12" cy="68" r="3.2" fill="#ff4d6d"/>
+        <circle class="tree-light"     cx="5"  cy="20" r="2.8" fill="#ffd166"/>
+        <polygon points="0,-14 3,-7 10,-7 4,-2 6,5 0,1 -6,5 -4,-2 -10,-7 -3,-7" fill="#ffd166"/>
+      </g>
+
+      <!-- PACCHETTO REGALO (lato destro) -->
+      <g transform="translate(362, 344)">
+        <rect x="0" y="8" width="34" height="26" rx="3" fill="#d90429"/>
+        <rect x="-2" y="4" width="38" height="7" rx="2" fill="#ef233c"/>
+        <rect x="14" y="4" width="6" height="30" fill="#ffd166"/>
+        <path d="M 17 4 C 8 -6, 2 2, 16 5 Z" fill="#ffd166"/>
+        <path d="M 17 4 C 26 -6, 32 2, 18 5 Z" fill="#ffd166"/>
+      </g>
+
+      <!-- ==================== PERSONAGGI IN PRIMO PIANO ==================== -->
+      <g class="chars-enter">
+
+        <!-- 1. QUASIMODO (Sinistra, x ≈ 132) -->
+        <g id="quasimodo">
+          <!-- Ombra -->
+          <ellipse cx="132" cy="368" rx="34" ry="7" fill="#6d82a8" opacity="0.45"/>
+
+          <!-- Gobba caratteristica sulla spalla sinistra -->
+          <circle cx="110" cy="276" r="19" fill="#3a6b5c" stroke="#26473d" stroke-width="1.5"/>
+
+          <!-- Scarponi e pantaloni -->
+          <rect x="116" y="330" width="12" height="32" rx="5" fill="#3d2c2e"/>
+          <rect x="136" y="330" width="12" height="32" rx="5" fill="#3d2c2e"/>
+          <ellipse cx="120" cy="364" rx="10" ry="5.5" fill="#2b1d1e"/>
+          <ellipse cx="144" cy="364" rx="10" ry="5.5" fill="#2b1d1e"/>
+
+          <!-- Braccio sinistro che saluta (animato) -->
+          <g transform="translate(106, 288)">
+            <g class="wave-arm">
+              <path d="M 0 0 Q -20 -16 -30 -44" fill="none" stroke="#488270" stroke-width="13" stroke-linecap="round"/>
+              <circle cx="-32" cy="-48" r="8" fill="#f4cbb2" stroke="#d9a68a" stroke-width="1.2"/>
+            </g>
+          </g>
+
+          <!-- Tunica verde-bosco -->
+          <path d="M 102 276 Q 132 262 158 278 L 164 338 Q 132 345 100 338 Z"
+                fill="#488270" stroke="#2d574a" stroke-width="1.5"/>
+          <!-- Cintura -->
+          <path d="M 102 316 Q 132 322 162 316" fill="none" stroke="#5c3a21" stroke-width="6"/>
+          <rect x="128" y="313" width="9" height="8" rx="1.5" fill="#ffd166"/>
+
+          <!-- Braccio destro che regge una campanella d'oro di Notre-Dame -->
+          <path d="M 155 284 Q 174 298 172 314" fill="none" stroke="#488270" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="172" cy="316" r="7" fill="#f4cbb2"/>
+          <!-- Campanella natalizia -->
+          <g transform="translate(172, 320)">
+            <g class="bell-swing">
+              <path d="M -8 12 L -5 2 Q 0 -3 5 2 L 8 12 Z" fill="#ffd166" stroke="#d99326" stroke-width="1.2"/>
+              <circle cx="0" cy="14" r="2.8" fill="#e09f3e"/>
+              <circle cx="0" cy="0" r="2.5" fill="#d90429"/>
+            </g>
+          </g>
+
+          <!-- Sciarpa natalizia rossa e bianca -->
+          <path d="M 110 268 Q 132 280 154 268" fill="none" stroke="#d90429" stroke-width="11" stroke-linecap="round"/>
+          <path d="M 140 272 L 146 298" fill="none" stroke="#ef233c" stroke-width="9" stroke-linecap="round"/>
+          <line x1="141" y1="286" x2="147" y2="285" stroke="#ffffff" stroke-width="2.5"/>
+
+          <!-- Testa di Quasimodo -->
+          <circle cx="132" cy="242" r="26" fill="#f4cbb2" stroke="#d9a68a" stroke-width="1.5"/>
+          <!-- Capelli ribelli rosso-rame -->
+          <path d="M 106 238 C 102 215, 122 204, 140 208 C 156 205, 162 224, 157 238 C 150 225, 142 222, 134 226 C 125 220, 115 225, 106 238 Z"
+                fill="#c85a32"/>
+          <path d="M 125 210 Q 132 198 142 208" fill="none" stroke="#c85a32" stroke-width="5" stroke-linecap="round"/>
+          <!-- Occhi dolci -->
+          <circle cx="122" cy="242" r="4" fill="#231421"/>
+          <circle cx="121" cy="240.5" r="1.4" fill="#ffffff"/>
+          <circle cx="143" cy="241" r="4.5" fill="#231421"/>
+          <circle cx="142" cy="239.5" r="1.6" fill="#ffffff"/>
+          <!-- Guanciotte e sorriso grande -->
+          <ellipse cx="115" cy="250" rx="5" ry="3" fill="#ff8fa3" opacity="0.65"/>
+          <ellipse cx="149" cy="250" rx="5" ry="3" fill="#ff8fa3" opacity="0.65"/>
+          <path d="M 124 254 Q 133 263 142 254" fill="none" stroke="#7a3e2e" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+
+        <!-- 2. CLAUDE FROLLO (Destra, x ≈ 286) -->
+        <g id="frollo">
+          <!-- Ombra -->
+          <ellipse cx="288" cy="368" rx="34" ry="7" fill="#6d82a8" opacity="0.45"/>
+
+          <!-- Toga lunga drammatica viola scuro/nero -->
+          <path d="M 262 248 L 312 248 L 326 364 Q 288 370 250 364 Z"
+                fill="#1d112b" stroke="#3c2654" stroke-width="1.5"/>
+          <!-- Stola/bordo centrale cremisi -->
+          <path d="M 280 248 L 294 248 L 298 365 L 276 365 Z" fill="#8f1239"/>
+          <!-- Dettagli dorati sul petto -->
+          <circle cx="287" cy="264" r="4.5" fill="#ffd166"/>
+          <line x1="287" y1="258" x2="287" y2="275" stroke="#ffd166" stroke-width="2"/>
+          <line x1="281" y1="264" x2="293" y2="264" stroke="#ffd166" stroke-width="2"/>
+
+          <!-- Mantello sulle spalle -->
+          <path d="M 255 256 Q 287 242 319 256 L 315 280 Q 287 268 259 280 Z"
+                fill="#2d1942" stroke="#9e1946" stroke-width="1.5"/>
+
+          <!-- Braccio destro di Frollo che porge I BIGLIETTI DEL MUSICAL -->
+          <path d="M 262 266 Q 242 288 242 302" fill="none" stroke="#2d1942" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="240" cy="304" r="6.5" fill="#f3d5c0"/>
+
+          <!-- I due biglietti d'oro di Notre-Dame -->
+          <g transform="translate(228, 290) rotate(-14)">
+            <rect x="-14" y="-12" width="24" height="15" rx="2.5" fill="url(#ticketGold)" stroke="#b57414" stroke-width="1"/>
+            <rect x="-8"  y="-7"  width="24" height="15" rx="2.5" fill="url(#ticketGold)" stroke="#b57414" stroke-width="1"/>
+            <text x="4" y="4" text-anchor="middle" font-size="9" font-weight="bold" fill="#8f1239">♪</text>
+          </g>
+
+          <!-- Braccio sinistro al fianco -->
+          <path d="M 312 266 Q 324 292 314 312" fill="none" stroke="#2d1942" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="313" cy="314" r="6" fill="#f3d5c0"/>
+
+          <!-- Capelli grigi ai lati -->
+          <path d="M 263 214 Q 258 232 266 244" fill="none" stroke="#cfd6e3" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 311 214 Q 316 232 308 244" fill="none" stroke="#cfd6e3" stroke-width="7" stroke-linecap="round"/>
+
+          <!-- Viso di Frollo -->
+          <path d="M 266 212 C 266 196, 308 196, 308 212 L 306 236 Q 287 254 268 236 Z"
+                fill="#f3d5c0" stroke="#d4b098" stroke-width="1.4"/>
+
+          <!-- Sopracciglia, occhi e sorriso -->
+          <path d="M 271 214 Q 277 210 283 215" fill="none" stroke="#5a6070" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 291 215 Q 297 210 303 214" fill="none" stroke="#5a6070" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="277" cy="221" r="3" fill="#231421"/>
+          <circle cx="297" cy="221" r="3" fill="#231421"/>
+          <path d="M 287 220 L 284 230 L 289 231" fill="none" stroke="#c99d82" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 279 237 Q 287 242 295 236" fill="none" stroke="#7a3e2e" stroke-width="1.9" stroke-linecap="round"/>
+
+          <!-- Cappello di Frollo con agrifoglio natalizio -->
+          <path d="M 260 206 L 266 176 Q 287 167 308 176 L 314 206 Q 287 200 260 206 Z"
+                fill="#2b163d" stroke="#4a2866" stroke-width="1.3"/>
+          <path d="M 261 202 Q 287 196 313 202" fill="none" stroke="#9e1946" stroke-width="5"/>
+          <ellipse cx="304" cy="195" rx="6" ry="3" fill="#2d6a4f" transform="rotate(-25 304 195)"/>
+          <ellipse cx="310" cy="199" rx="6" ry="3" fill="#40916c" transform="rotate(20 310 199)"/>
+          <circle cx="305" cy="198" r="2.6" fill="#d90429"/>
+          <circle cx="309" cy="195" r="2.2" fill="#ef233c"/>
+        </g>
+
+      </g>
+
+      <!-- ==================== CUORICINI FLUTTUANTI ==================== -->
+      <g transform="translate(206, 305)">
+        <use href="#miniHeart" class="heart-float hf1" fill="url(#heartCol)"/>
+      </g>
+      <g transform="translate(222, 285) scale(0.8)">
+        <use href="#miniHeart" class="heart-float hf2" fill="#ff8fa3"/>
+      </g>
+      <g transform="translate(192, 275) scale(0.75)">
+        <use href="#miniHeart" class="heart-float hf3" fill="#ff4d6d"/>
+      </g>
+
+      <!-- ==================== FUMETTI ==================== -->
+      <!-- Fumetto Quasimodo -->
+      <g class="bubble-1">
+        <rect x="10" y="146" width="150" height="44" rx="22" fill="#ffffff" stroke="#ff4d6d" stroke-width="2.2"/>
+        <path d="M 105 188 L 120 208 L 126 188 Z" fill="#ffffff"/>
+        <path d="M 105 189 L 120 208 L 126 189" fill="none" stroke="#ff4d6d" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="103" y="186" width="25" height="5" fill="#ffffff"/>
+        <text x="85" y="174" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="18" font-weight="bold" fill="#b51759">
+          Buon Natale!
+        </text>
+      </g>
+
+      <!-- Fumetto Frollo -->
+      <g class="bubble-2">
+        <rect x="246" y="114" width="164" height="44" rx="22" fill="#ffffff" stroke="#ffd166" stroke-width="2.2"/>
+        <path d="M 294 156 L 288 174 L 310 156 Z" fill="#ffffff"/>
+        <path d="M 294 157 L 288 174 L 310 157" fill="none" stroke="#ffd166" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="292" y="154" width="20" height="5" fill="#ffffff"/>
+        <text x="328" y="141" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="15.5" font-weight="bold" fill="#590d22">
+          Ci vediamo presto!
+        </text>
+      </g>
+
+      <!-- ==================== NEVE CHE CADE ==================== -->
+      <circle class="snow sn1" cx="35"  cy="0" r="2.8" fill="#ffffff"/>
+      <circle class="snow sn2" cx="88"  cy="0" r="2.2" fill="#e6f0ff"/>
+      <circle class="snow sn3" cx="145" cy="0" r="3.0" fill="#ffffff"/>
+      <circle class="snow sn4" cx="202" cy="0" r="2.4" fill="#e6f0ff"/>
+      <circle class="snow sn5" cx="258" cy="0" r="3.2" fill="#ffffff"/>
+      <circle class="snow sn6" cx="315" cy="0" r="2.2" fill="#e6f0ff"/>
+      <circle class="snow sn7" cx="368" cy="0" r="2.8" fill="#ffffff"/>
+      <circle class="snow sn8" cx="402" cy="0" r="2.0" fill="#ffffff"/>
+    </svg>
+
+    <div class="message">
+      <h1>Buon Natale, Ely! 🎄</h1>
+      <p>Il tempo delle cattedrali ci aspetta... ❤️</p>
+    </div>
+  </div>
+
+</body>
+</html>
